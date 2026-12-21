@@ -8,7 +8,7 @@
 [![Playwright E2E](https://img.shields.io/badge/Playwright-18%20Specs%20Passing-45BA4B.svg?logo=playwright&logoColor=white)](https://playwright.dev/)
 [![Accessibility](https://img.shields.io/badge/axe--core-WCAG%202.1%20AA%20Compliant-blueviolet.svg)]()
 [![Security Audit](https://img.shields.io/badge/Security-Audit%20Passed-brightgreen.svg)]()
-[![Vulnerabilities](https://img.shields.io/badge/Vulnerabilities-0%20(clean)-brightgreen.svg)]()
+[![Dependencies](https://img.shields.io/badge/Dependencies-audited%20with%20npm%20audit-lightgrey.svg)]()
 [![CI Pipeline](https://github.com/visshalb2007/cine_sync/actions/workflows/test.yml/badge.svg)](https://github.com/visshalb2007/cine_sync/actions/workflows/test.yml)
 
 **CineSync** is a high-performance, real-time synchronized watch-party web application that delivers frame-accurate playback synchronization, integrated movie discovery, resilient SQLite persistence, and interactive group engagement features. 
@@ -200,7 +200,7 @@ CineSync is engineered with defense-in-depth security principles across its netw
 6. **HTTP Defense-in-Depth Headers**:
    - Every HTTP response is delivered with `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, and `Referrer-Policy: strict-origin-when-cross-origin`.
 7. **Clean Dependency Posture**:
-   - The dependency tree is free of deprecated or vulnerable legacy packages, with `npm audit` reporting **0 vulnerabilities**.
+   - Dependencies are checked with `npm audit`; keep the lockfile updated so the audit status stays current.
 
 ---
 

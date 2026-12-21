@@ -1,13 +1,13 @@
 {
   "name": "cine_sync",
   "version": "1.0.0",
-  "description": "",
+  "description": "CineSync: real-time watch party and media discovery engine",
   "main": "index.js",
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "npm run test:unit",
     "test:unit": "npx vitest run",
     "test:playwright": "npx playwright test",
     "test:bench": "npx tsx bot-harness.ts",
