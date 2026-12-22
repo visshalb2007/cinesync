@@ -6,44 +6,51 @@
     <title>CineSync - Watch Party</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
       :root {
-        --bg-main: #0A0A0A;
-        --bg-sidebar: #0D0D0D;
-        --bg-header: #0D0D0D;
-        --bg-card: #111111;
-        --bg-surface: #141414;
-        --bg-surface-hover: #1E1E1E;
-        --bg-button: #191919;
-        --bg-button-hover: #222222;
-        --border-subtle: #2B2B2B;
-        --border-focus: #444444;
-        --text-primary: #F5F5F5;
-        --text-secondary: #A0A0A0;
-        --text-muted: #A3A3A3;
-        --green-status: #22C55E;
-        --green-glow: rgba(34, 197, 94, 0.4);
-        --tag-you-bg: #F59E0B;
-        --tag-you-text: #0A0A0A;
-        --tag-host-bg: #9A3412;
-        --tag-host-text: #FFFFFF;
-        --radius-sm: 8px;
-        --radius-md: 12px;
-        --radius-lg: 16px;
+        --bg-main: #131210;
+        --bg-sidebar: #171512;
+        --bg-header: #15130f;
+        --bg-card: #1b1815;
+        --bg-surface: #221e1a;
+        --bg-surface-hover: #2c2721;
+        --bg-button: #26221c;
+        --bg-button-hover: #312b23;
+        --border-subtle: #3a342b;
+        --border-focus: #7a6c56;
+        --text-primary: #f4ebd5;
+        --text-secondary: #c9bda5;
+        --text-muted: #9a8e79;
+        --green-status: #5fb7a8;
+        --green-glow: rgba(95, 183, 168, 0.35);
+        --tag-you-bg: #d9a441;
+        --tag-you-text: #1a140d;
+        --tag-host-bg: #7a1e2b;
+        --tag-host-text: #f4ebd5;
+        --velvet: #8e2433;
+        --velvet-hover: #a52d3d;
+        --gold: #d9a441;
+        --teal: #3e8f84;
+        --radius-sm: 2px;
+        --radius-md: 3px;
+        --radius-lg: 4px;
         --header-height: 70px;
         --sidebar-width: 300px;
+        --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+        --font-ui: 'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       }
 
       * { box-sizing: border-box; margin: 0; padding: 0; }
       html, body, button, input, select, textarea {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-family: var(--font-ui);
       }
       body {
         background: var(--bg-main);
         color: var(--text-primary);
         min-height: 100vh;
         overflow-x: hidden;
+        letter-spacing: 0.005em;
       }
 
       /* Custom scrollbars */
@@ -1744,19 +1751,120 @@
           transition: none !important;
         }
       }
-    </style>
+    
+      /* ============================================================
+         Repertory cinema programme ? identity overrides
+         ============================================================ */
+      .logo-title, .join-modal-title, .modal-title, .section-heading, .movie-card-title {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .logo-title { font-size: 21px; }
+      .nav-subtitle { font-size: 13px; letter-spacing: 0.01em; }
+
+      .top-navbar { background: #15130f; border-bottom: 1px solid var(--border-subtle); }
+      .logo-icon { width: 30px; height: 30px; border-radius: 2px; background: var(--velvet); border: 1px solid var(--velvet); color: #f8f0dd; }
+      .nav-icon-btn, .participants-count-badge, .user-avatar { border-radius: 2px; }
+      .user-avatar { background: #2a241d; font-family: var(--font-display); font-size: 16px; }
+      .participants-count-badge { padding: 0 10px; }
+
+      .sidebar { background: #15130f; }
+      .sidebar-nav-tabs { border-bottom: 1px dashed rgba(217, 164, 65, 0.25); }
+      .sidebar-nav-item { border-radius: 2px; }
+      .sidebar-nav-item.active { background: #221d17; border-color: var(--border-subtle); box-shadow: inset 3px 0 0 var(--velvet); }
+      .sidebar-section-header {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 600;
+        text-transform: none;
+        letter-spacing: 0;
+        color: var(--text-primary);
+        padding-bottom: 6px;
+        border-bottom: 1px dashed rgba(217, 164, 65, 0.25);
+      }
+      .room-code-box { background: #1d1915; border: 1px dashed rgba(217, 164, 65, 0.5); border-radius: 3px; }
+      .room-code-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--gold); letter-spacing: 0.14em; }
+      .copy-btn, .btn-make-host, .sidebar-btn, .sidebar-input, .badge-host, .badge-you { border-radius: 2px; }
+      .badge-you { background: var(--gold); color: #1a140d; font-weight: 700; }
+      .badge-host { background: var(--velvet); color: #f8f0dd; }
+      .sidebar-btn { background: var(--velvet); border: 1px solid var(--velvet); color: #f8f0dd; font-weight: 700; }
+      .sidebar-btn:hover:not(:disabled) { background: var(--velvet-hover); border-color: var(--velvet-hover); }
+      .playlist-item, .poll-option { background: #1e1a16; border: 1px solid var(--border-subtle); border-radius: 2px; }
+      .movie-card { border-radius: 3px; border: 1px solid var(--border-subtle); background: #1b1815; }
+      .movie-card:hover { border-color: rgba(217, 164, 65, 0.6); }
+      .movie-card-title { font-size: 17px; }
+      .movie-add-btn { background: var(--velvet); border-radius: 2px; color: #f8f0dd; }
+      .movie-add-btn:hover { background: var(--velvet-hover); }
+
+      .player-card { background: #0e0c0a; border: 1px solid var(--border-subtle); border-radius: 3px; }
+      .btn-play-pause { width: 42px; height: 42px; border-radius: 2px; background: var(--velvet); border: 1px solid var(--velvet); color: #f8f0dd; }
+      .btn-play-pause:hover { background: var(--velvet-hover); color: #f8f0dd; }
+      .btn-skip, .btn-speed, .btn-sub-step, .btn-sub-reset, .btn-vol, .btn-settings, .btn-preset, .btn-local-file, .quality-select, .speed-dropdown, .speed-option { border-radius: 2px; }
+      .timeline-track { background: #332d25; }
+      .timeline-filled { background: var(--gold); }
+      .btn-set-video { background: var(--velvet); color: #f8f0dd; border-radius: 2px; }
+      .btn-set-video:hover { background: var(--velvet-hover); opacity: 1; }
+      .url-input-container { border-radius: 2px; }
+      .btn-reaction { border-radius: 2px; }
+
+      .chat-section { border-top: 1px dashed rgba(217, 164, 65, 0.25); padding-top: 14px; }
+      .chat-message-bubble { background: #1e1a16; border: 1px solid var(--border-subtle); border-radius: 3px 3px 3px 0; }
+      .chat-message-bubble.mine { background: rgba(142, 36, 51, 0.38); border-color: rgba(142, 36, 51, 0.85); border-radius: 3px 3px 0 3px; }
+      .chat-message-bubble.system { background: transparent; border: 1px dashed var(--border-subtle); }
+      .chat-composer-box { background: #1b1815; border-radius: 3px; }
+      .chat-composer-box:focus-within { border-color: var(--gold); }
+      .btn-send { border-radius: 2px; background: var(--velvet); color: #f8f0dd; }
+      .btn-send:hover { background: var(--velvet-hover); }
+      .btn-attach { border-radius: 2px; }
+
+      .modal-dialog { background: #1b1815; border: 1px solid var(--border-subtle); border-radius: 4px; }
+      .modal-header { border-bottom: 1px dashed rgba(217, 164, 65, 0.25); }
+      .modal-close-btn { border-radius: 2px; }
+
+      /* Box-office ticket: join screen */
+      #joinOverlay { background: rgba(10, 8, 6, 0.92); }
+      .join-modal-card {
+        position: relative;
+        max-width: 400px;
+        padding: 30px 30px 24px;
+        text-align: left;
+        background: #f3e8cf;
+        color: #1a140d;
+        border: 1px solid #c9b58d;
+        border-top: 5px solid var(--velvet);
+        border-radius: 4px;
+        box-shadow: none;
+      }
+      .join-logo { width: 44px; height: 44px; border-radius: 2px; background: var(--velvet); border: 1px solid var(--velvet); margin: 0 auto 12px; }
+      .join-logo svg { stroke: #f8f0dd; }
+      .join-modal-title { font-family: var(--font-display); font-size: 36px; font-weight: 600; color: #1a140d; letter-spacing: -0.02em; text-align: center; margin-bottom: 2px; }
+      .join-modal-desc { font-family: var(--font-display); font-style: italic; font-size: 15px; color: #6f5e44; text-align: center; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed rgba(26, 20, 13, 0.35); }
+      .join-form-group { margin-bottom: 14px; }
+      .join-form-label { color: #4d4130; font-weight: 700; font-size: 12.5px; }
+      .join-form-label span { color: #7c6b50 !important; }
+      .join-input { background: #fbf6e9; border: 1px solid rgba(26, 20, 13, 0.3); border-radius: 2px; color: #1a140d; font-weight: 600; }
+      .join-input::placeholder { color: #9b8b70; }
+      .join-input:focus { border-color: var(--velvet); box-shadow: 0 0 0 2px rgba(142, 36, 51, 0.18); }
+      .join-actions-row { gap: 10px; margin-top: 6px; padding-top: 18px; border-top: 1px dashed rgba(26, 20, 13, 0.4); }
+      .join-btn-primary { background: var(--velvet); color: #f8f0dd; border: 1px solid var(--velvet); border-radius: 2px; font-weight: 700; letter-spacing: 0.01em; }
+      .join-btn-primary:hover { background: var(--velvet-hover); opacity: 1; }
+      .join-btn-secondary { background: transparent; color: #1a140d; border: 1px solid rgba(26, 20, 13, 0.45); border-radius: 2px; font-weight: 600; }
+      .join-btn-secondary:hover { background: rgba(26, 20, 13, 0.07); }
+      #joinError { color: #9b1c1c; }
+</style>
   </head>
   <body>
     <!-- Join Overlay Modal -->
     <div id="joinOverlay" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle" data-testid="join-overlay">
       <div class="join-modal-card">
         <div class="join-logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8f0dd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="5 3 19 12 5 21 5 3"></polygon>
           </svg>
         </div>
         <h1 id="joinModalTitle" class="join-modal-title">CineSync</h1>
-        <p class="join-modal-desc">Minimalist synchronized watch party</p>
+        <p class="join-modal-desc">A repertory watch party for the films you love</p>
         <div class="join-form-group">
           <label class="join-form-label" for="nameInput">Your Name</label>
           <input class="join-input" id="nameInput" data-testid="name-input" type="text" maxlength="40" placeholder="Anonymous" autocomplete="off" />
@@ -1784,7 +1892,7 @@
         </div>
         <div class="modal-body" style="text-align: center; align-items: center;">
           <p style="color: var(--text-secondary); font-size: 14px;">Scan the QR code or share the invite link to join this room.</p>
-          <div style="background: #FFFFFF; padding: 12px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+          <div style="background: #FFFFFF; padding: 12px; border-radius: 2px; display: inline-flex; align-items: center; justify-content: center;">
             <canvas id="inviteQrCanvas" data-testid="invite-qr-canvas" width="200" height="200"></canvas>
           </div>
           <div style="display: flex; gap: 8px; width: 100%; max-width: 380px;">
@@ -1810,35 +1918,35 @@
           <div class="shortcuts-list" style="display: flex; flex-direction: column; gap: 8px;">
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
               <span style="font-size: 14px; color: var(--text-primary);">Play / Pause</span>
-              <kbd style="background: #262626; border: 1px solid #404040; border-radius: 4px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #FFF;">Space</kbd>
+              <kbd style="background: #2a241d; border: 1px solid #4a4236; border-radius: 2px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #f4ebd5;">Space</kbd>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
               <span style="font-size: 14px; color: var(--text-primary);">Rewind 10 seconds</span>
-              <kbd style="background: #262626; border: 1px solid #404040; border-radius: 4px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #FFF;">←</kbd>
+              <kbd style="background: #2a241d; border: 1px solid #4a4236; border-radius: 2px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #f4ebd5;">←</kbd>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
               <span style="font-size: 14px; color: var(--text-primary);">Forward 10 seconds</span>
-              <kbd style="background: #262626; border: 1px solid #404040; border-radius: 4px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #FFF;">→</kbd>
+              <kbd style="background: #2a241d; border: 1px solid #4a4236; border-radius: 2px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #f4ebd5;">→</kbd>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
               <span style="font-size: 14px; color: var(--text-primary);">Toggle Fullscreen</span>
-              <kbd style="background: #262626; border: 1px solid #404040; border-radius: 4px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #FFF;">F</kbd>
+              <kbd style="background: #2a241d; border: 1px solid #4a4236; border-radius: 2px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #f4ebd5;">F</kbd>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
               <span style="font-size: 14px; color: var(--text-primary);">Mute / Unmute</span>
-              <kbd style="background: #262626; border: 1px solid #404040; border-radius: 4px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #FFF;">M</kbd>
+              <kbd style="background: #2a241d; border: 1px solid #4a4236; border-radius: 2px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #f4ebd5;">M</kbd>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
               <span style="font-size: 14px; color: var(--text-primary);">Toggle Cinema Mode</span>
-              <kbd style="background: #262626; border: 1px solid #404040; border-radius: 4px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #FFF;">C</kbd>
+              <kbd style="background: #2a241d; border: 1px solid #4a4236; border-radius: 2px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #f4ebd5;">C</kbd>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
               <span style="font-size: 14px; color: var(--text-primary);">Shortcuts Help</span>
-              <kbd style="background: #262626; border: 1px solid #404040; border-radius: 4px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #FFF;">?</kbd>
+              <kbd style="background: #2a241d; border: 1px solid #4a4236; border-radius: 2px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #f4ebd5;">?</kbd>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0;">
               <span style="font-size: 14px; color: var(--text-primary);">Close Dialog / Exit Cinema</span>
-              <kbd style="background: #262626; border: 1px solid #404040; border-radius: 4px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #FFF;">Esc</kbd>
+              <kbd style="background: #2a241d; border: 1px solid #4a4236; border-radius: 2px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: #f4ebd5;">Esc</kbd>
             </div>
           </div>
         </div>
@@ -3563,7 +3671,7 @@
         }
         const counts = {};
         Object.values(activePoll.votes || {}).forEach((opt) => { counts[opt] = (counts[opt] || 0) + 1; });
-        pollEl.innerHTML = '<div data-testid="poll-question" style="font-size:13px;color:#F5F5F5;font-weight:600;margin-bottom:6px;">' + escapeHtml(activePoll.question) + '</div>' +
+        pollEl.innerHTML = '<div data-testid="poll-question" style="font-size:13px;color:#F4EBD5;font-weight:600;margin-bottom:6px;">' + escapeHtml(activePoll.question) + '</div>' +
           activePoll.options.map((o) =>
             '<div class="poll-option" data-testid="poll-option">' +
             '<div class="poll-option-row"><span>' + escapeHtml(o.text) + '</span>' +
