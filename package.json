@@ -1,5 +1,5 @@
 {
-  "name": "cine_sync",
+  "name": "cinesync",
   "version": "1.0.0",
   "description": "CineSync: real-time watch party and media discovery engine",
   "main": "index.js",
@@ -19,16 +19,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/visshalb2007/cine_sync.git"
+    "url": "git+https://github.com/visshalb2007/cinesync.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/visshalb2007/cine_sync/issues"
+    "url": "https://github.com/visshalb2007/cinesync/issues"
   },
-  "homepage": "https://github.com/visshalb2007/cine_sync#readme",
+  "homepage": "https://github.com/visshalb2007/cinesync#readme",
   "dependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.5",

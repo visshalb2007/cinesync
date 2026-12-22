@@ -9,7 +9,7 @@
 [![Accessibility](https://img.shields.io/badge/axe--core-WCAG%202.1%20AA%20Compliant-blueviolet.svg)]()
 [![Security Audit](https://img.shields.io/badge/Security-Audit%20Passed-brightgreen.svg)]()
 [![Dependencies](https://img.shields.io/badge/Dependencies-audited%20with%20npm%20audit-lightgrey.svg)]()
-[![CI Pipeline](https://github.com/visshalb2007/cine_sync/actions/workflows/test.yml/badge.svg)](https://github.com/visshalb2007/cine_sync/actions/workflows/test.yml)
+[![CI Pipeline](https://github.com/visshalb2007/cinesync/actions/workflows/test.yml/badge.svg)](https://github.com/visshalb2007/cinesync/actions/workflows/test.yml)
 
 **CineSync** is a high-performance, real-time synchronized watch-party web application that delivers frame-accurate playback synchronization, integrated movie discovery, resilient SQLite persistence, and interactive group engagement features. 
 
@@ -306,7 +306,7 @@ npx tsx performance-report.ts
 ## Codebase Organization
 
 ```
-cine_sync/
+cinesync/
 ├── client/
 │   └── public/
 │       ├── index.html           # Watch party single-page application & UI
